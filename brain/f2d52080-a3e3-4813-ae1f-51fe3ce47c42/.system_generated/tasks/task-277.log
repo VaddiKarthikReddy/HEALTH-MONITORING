@@ -1,0 +1,50 @@
+      // Reset inputs
+      document.getElementById('reg-pat-name').value = '';
+      document.getElementById('reg-pat-age').value = '';
+      document.getElementById('reg-pat-disease').value = '';
+      renderActiveDashboard();
+      updateMailQueueDisplay();
+    } catch (err) {
+      showToast(err.message, false);
+    }
+  });
+
+  // Filter book consultation dropdown based on patient location selection
+  document.getElementById('patient-config-location').addEventListener('change', (e) => {
+    try {
+      window.hospitalDb.updatePatientLocation(currentActorId, e.target.value, 'Patient:' + currentActorId);
+      showToast(`Location branch updated to ${e.target.value}.`, true);
+      renderActiveDashboard();
+    } catch (err) {
+      showToast(err.message, false);
+    }
+  });
+
+  // Doctor request checkup complete
+  document.getElementById('btn-doctor-request-checkup').addEventListener('click', () => {
+    try {
+      window.hospitalDb.requestPatientCheckupComplete(activeDoctorChartPatientId, currentActorId);
+      showToast('Clinical checkup complete request sent to Admin.', true);
+      renderActiveDashboard();
+    } catch (err) {
+      showToast(err.message, false);
+    }
+  });
+
+  // Nurse request discharge
+  document.getElementById('btn-nurse-request-discharge').addEventListener('click', () => {
+    try {
+      window.hospitalDb.requestPatientDischarge(activeNurseChartPatientId, currentActorId);
+      showToast('Ward discharge request sent to Admin.', true);
+      renderActiveDashboard();
+    } catch (err) {
+      showToast(err.message, false);
+    }
+  });
+
+  // Prescription builder add items
+  document.getElementById('btn-add-tablet-rx').addEventListener('click', () => {
+    const name = document.getElementById('rx-tablet-name').value.trim();
+    const dosage = document.getElementById('rx-tablet-dosage').value.trim();
+    const morning = document.getElementById('rx-tablet-m').checked;
+    const afternoon = document.getElementById('rx-tablet-an').checked;

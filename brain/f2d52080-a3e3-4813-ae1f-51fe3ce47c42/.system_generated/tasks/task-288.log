@@ -1,0 +1,26 @@
+
+app.js:221:const roleSelect = document.getElementById('role-select');
+app.js:222:const identitySelect = document.getElementById('identity-select');
+app.js:313:  roleSelect.addEventListener('change', (e) => {
+app.js:319:  identitySelect.addEventListener('change', (e) => {
+app.js:359:    roleSelect.value = 'logout';
+app.js:400:      roleSelect.value = role;
+app.js:404:      identitySelect.value = user.id;
+app.js:904:    identitySelect.style.display = 'none';
+app.js:919:  identitySelect.style.display = 'inline-block';
+app.js:921:  identitySelect.innerHTML = '';
+app.js:924:    identitySelect.style.display = 'none';
+app.js:932:      identitySelect.appendChild(opt);
+app.js:934:    currentActorId = identitySelect.value;
+app.js:941:      identitySelect.appendChild(opt);
+app.js:943:    currentActorId = identitySelect.value;
+app.js:950:      identitySelect.appendChild(opt);
+app.js:952:    currentActorId = identitySelect.value;
+app.js:959:      identitySelect.appendChild(opt);
+app.js:961:    currentActorId = identitySelect.value;
+app.js:968:      identitySelect.appendChild(opt);
+app.js:970:    currentActorId = identitySelect.value;
+app.js:977:      identitySelect.appendChild(opt);
+app.js:979:    currentActorId = identitySelect.value;
+
+

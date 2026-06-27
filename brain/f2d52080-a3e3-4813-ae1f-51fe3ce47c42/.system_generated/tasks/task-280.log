@@ -1,0 +1,9 @@
+
+app.js:253:  switchSimulatorRole();
+app.js:315:    switchSimulatorRole();
+app.js:350:      switchSimulatorRole();
+app.js:360:    switchSimulatorRole();
+app.js:401:      switchSimulatorRole();
+app.js:900:function switchSimulatorRole() {
+
+

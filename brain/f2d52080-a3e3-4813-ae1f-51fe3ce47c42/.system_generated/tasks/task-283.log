@@ -1,0 +1,60 @@
+  document.getElementById('reset-password-panel').style.display = 'block';
+
+  document.getElementById('reset-token-user-id').value = id;
+  document.getElementById('reset-token-role').value = role;
+  document.getElementById('reset-code-token').value = token;
+  showToast('Mail Reset link clicked! Verification token loaded.', true);
+};
+
+// Switch bypass simulated login dropdowns
+function switchSimulatorRole() {
+  patientKeySection.style.display = 'none';
+  
+  if (currentRole === 'logout') {
+    identitySelect.style.display = 'none';
+    btnLogout.style.display = 'none';
+    currentActorId = null;
+    
+    // Hide sidebar user card details
+    document.getElementById('sidebar-user-card').style.display = 'none';
+    privacyPolicyBanner.style.display = 'none';
+    renderActiveDashboard();
+    return;
+  }
+
+  // Show sidebar components
+  document.getElementById('sidebar-user-card').style.display = 'block';
+  privacyPolicyBanner.style.display = 'flex';
+  btnLogout.style.display = 'inline-block';
+  identitySelect.style.display = 'inline-block';
+
+  identitySelect.innerHTML = '';
+
+  if (currentRole === 'admin') {
+    identitySelect.style.display = 'none';
+    currentActorId = 'admin-reception';
+  } else if (currentRole === 'patient') {
+    const list = window.hospitalDb.getAllPatientsRaw();
+    list.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.name} (${p.id})`;
+      identitySelect.appendChild(opt);
+    });
+    currentActorId = identitySelect.value;
+  } else if (currentRole === 'doctor') {
+    const list = window.hospitalDb.getDoctors();
+    list.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d.id;
+      opt.textContent = `${d.name} (${d.specialty})`;
+      identitySelect.appendChild(opt);
+    });
+    currentActorId = identitySelect.value;
+  } else if (currentRole === 'assistant_doctor') {
+    const list = window.hospitalDb.getAssistantDoctors();
+    list.forEach(ad => {
+      const opt = document.createElement('option');
+      opt.value = ad.id;
+      opt.textContent = `${ad.name} (${ad.location})`;
+      identitySelect.appendChild(opt);

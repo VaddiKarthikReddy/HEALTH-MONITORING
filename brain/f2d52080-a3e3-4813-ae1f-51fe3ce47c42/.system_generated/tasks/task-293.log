@@ -1,0 +1,7 @@
+
+app.js:321:    switchSimulatorIdentity();
+app.js:405:      switchSimulatorIdentity();
+app.js:982:  switchSimulatorIdentity();
+app.js:985:function switchSimulatorIdentity() {
+
+

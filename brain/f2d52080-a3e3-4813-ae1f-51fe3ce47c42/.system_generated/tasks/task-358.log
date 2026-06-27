@@ -1,0 +1,12 @@
+[eval]:1
+const fs = require('fs'); const html = fs.readFileSync('index.html', 'utf8'); ['logout-view', 'admin-view', 'patient-view', 'doctor-view', 'assistant-doctor-view', 'nurse-view', 'pharmacy-view', 'lab-view', 'blocked-view'].forEach(id => { console.log(id + ': ' + html.includes('id=" 
+                                                                                                                                                                                                                                                                                     ^^^^^^
+Expected ',', got '<eof>'
+
+SyntaxError: Invalid or unexpected token
+    at makeContextifyScript (node:internal/vm:194:14)
+    at compileScript (node:internal/process/execution:388:10)
+    at evalTypeScript (node:internal/process/execution:260:22)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.16.0

@@ -1,0 +1,33 @@
+=========================================
+  Running Secure Medical System Unit Tests
+=========================================
+
+  ✅ PASSED: Database seeded with exactly 3 patients
+  ✅ PASSED: Database seeded with exactly 3 doctors
+  ✅ PASSED: Admin can see patient name
+  ✅ PASSED: Admin can see disease category (necessary to assign doctor)
+  ✅ PASSED: Admin CANNOT access patient reports
+  ✅ PASSED: Admin CANNOT access patient prescriptions
+  ✅ PASSED: Admin CANNOT access patient nurse logs
+  ✅ PASSED: Assigned Doctor can access patient files
+  ✅ PASSED: Assigned Doctor can access reports list
+  ✅ PASSED: Assigned Doctor can access prescriptions list
+  ✅ PASSED: Expected error thrown ("Access Denied: You are not assigned to patient John Doe. Under hospital privacy rules, doctors can only view medical files of their assigned patients.") - Unassigned Doctor is BLOCKED from patient files
+  ✅ PASSED: Nurse can access admitted patient files
+  ✅ PASSED: Nurse can see prescriptions for admitted patient
+  ✅ PASSED: Expected error thrown ("Access Denied: Patient Jane Smith is not currently admitted. Nurses only have access to active medical records of admitted patients.") - Nurse is BLOCKED from accessing outpatient files
+  ✅ PASSED: Pharmacy can retrieve patient demographics by ID
+  ✅ PASSED: Pharmacy can access prescription sheets
+  ✅ PASSED: Pharmacy CANNOT access diagnostic reports
+  ✅ PASSED: Pharmacy CANNOT access disease detail
+  ✅ PASSED: Expected error thrown ("Access Denied: No active lab tests have been ordered for patient Michael Scott by a doctor.") - Lab Assistant is BLOCKED from patients without pending tests
+  ✅ PASSED: Lab Assistant can access reports list when a pending test exists
+  ✅ PASSED: Lab Assistant CANNOT see patient prescriptions
+  ✅ PASSED: Doctor can successfully add prescriptions to assigned patient
+  ✅ PASSED: Nurse can successfully log treatment actions for admitted patient
+  ✅ PASSED: Patient can access own files with correct unique key
+  ✅ PASSED: Expected error thrown ("Access Denied: Unauthorized patient key.") - Patient is BLOCKED from own files if unique key is incorrect
+
+=========================================
+  Tests completed: 25 / 25 passed.
+  🎉 ALL PRIVACY CONSTRAINTS VALIDATED!
